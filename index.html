@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="yMage Magic The Gathering rules engine and client">
+    <meta name="author" content="Oleg Agagonov">
+    <link rel="icon" href="favicon.ico">
+
+    <title>yMage's official website and server</title>
+
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/moment.min.js"></script>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/site.css">
+
+    <script>
+        $(document).ready(function(){
+            fetch('config.json')
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (config) {
+                    var ymage = config.XMage || {};
+                    var version = ymage.version || '';
+                    var downloadUrl = ymage.full || ymage.location || '';
+
+                    $('#latest_version').text(version);
+                    if (downloadUrl) {
+                        $('.download-full-client').attr('href', downloadUrl);
+                    }
+
+                    var match = version.match(/\(([0-9]{8}T[0-9]{6})\)/) || version.match(/^([0-9]{8}T[0-9]{6})$/);
+                    if (match) {
+                        var buildTime = moment.utc(match[1], 'YYYYMMDDTHHmmss');
+                        $('#build_time_info').text(" (" + buildTime.fromNow() + ")");
+                    }
+                });
+        });
+
+
+    </script>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <a class="navbar-brand" href="index.html#">yMage</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault"
+            aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="https://github.com/ymage-project/mage">Github</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="https://github.com/ymage-project/mage/commits/master">Latest changes</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<main role="main">
+
+    <div class="container">
+
+        <!--
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <img class="img-fluid mx-auto d-block" src="images/ymage-logo.png" alt="ymage logo">
+            </div>
+        </div>
+        -->
+
+        <div class="text-center">
+            <h1>yMage Magic the Gathering rules engine and game client</h1>
+			<p>Latest version: <b id="latest_version"></b> <span id="build_time_info"></span></p>
+			<a class="btn btn-primary download-full-client" href="https://github.com/ymage-project/mage/releases/latest">Download full client</a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
