@@ -4,10 +4,10 @@
     "location": "http://xmage.today/java/jre-8u201-"
   },
   "XMage": {
-    "version": "20261221T161807",
-    "location": "https://github.com/ymage-project/mage/releases/download/20261221T161807/mage-bundle.zip",
+    "version": "20261221T164030",
+    "location": "https://github.com/ymage-project/mage/releases/download/20261221T164030/mage-bundle.zip",
     "locations": [],
-    "full": "https://github.com/ymage-project/mage/releases/download/20261221T161807/mage-full.zip",
+    "full": "https://github.com/ymage-project/mage/releases/download/20261221T164030/mage-full.zip",
     "torrent": "",
     "images": "",
     "Launcher": {
